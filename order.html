@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Online — Little Pirate Shawarma & BBQ | Vellore</title>
+  <meta name="description" content="Order fresh shawarma, BBQ, burgers, momos and more online from Little Pirate, Vellore. Dining and Takeaway available.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏴‍☠️</text></svg>">
+  <link rel="stylesheet" href="order.css">
+</head>
+<body>
+
+  <!-- ==================== NAV ==================== -->
+  <nav class="order-nav">
+    <a href="index.html" class="order-nav-logo">
+      <span>☠️</span> Little Pirate
+    </a>
+    <div class="order-nav-right">
+      <button class="cart-nav-btn" id="cart-toggle-btn" onclick="toggleMobileCart()" aria-label="View cart">
+        🛒 <span class="cart-label">Cart</span>
+        <span class="cart-badge" id="nav-cart-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="order-page">
+
+    <!-- ==================== STEP 1: CUSTOMER INFO ==================== -->
+    <div class="step active" id="step-info">
+      <div class="info-step">
+        <div class="info-card">
+          <span class="info-card-icon">🏴‍☠️</span>
+          <h1 class="info-card-title">Let's Get Started</h1>
+          <p class="info-card-subtitle">Tell us who you are and how you'd like to dine</p>
+
+          <form id="customer-form" onsubmit="handleCustomerForm(event)">
+
+            <div class="form-group">
+              <label class="form-label" for="customer-name">Your Name <span>*</span></label>
+              <input type="text" class="form-control" id="customer-name" placeholder="e.g. Rahul Kumar" autocomplete="name" maxlength="60">
+              <div class="form-error" id="err-name">Please enter your name.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="customer-mobile">Mobile Number <span>*</span></label>
+              <input type="tel" class="form-control" id="customer-mobile" placeholder="e.g. 9876543210" autocomplete="tel" maxlength="10">
+              <div class="form-error" id="err-mobile">Please enter a valid 10-digit mobile number.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Order Type <span>*</span></label>
+              <div class="order-type-row">
+                <button type="button" class="order-type-btn selected" id="btn-dining" onclick="selectOrderType('Dining')">
+                  <span class="type-icon">🍽️</span>
+                  <span>Dining</span>
+                </button>
+                <button type="button" class="order-type-btn" id="btn-takeaway" onclick="selectOrderType('Takeaway')">
+                  <span class="type-icon">🛍️</span>
+                  <span>Takeaway</span>
+                </button>
+              </div>
+              <div class="form-error" id="err-type">Please select an order type.</div>
+            </div>
+
+            <div class="form-group table-field" id="table-field">
+              <label class="form-label" for="table-number">Table Number <span>*</span></label>
+              <input type="number" class="form-control" id="table-number" placeholder="Enter table number" min="1" max="50">
+              <div class="form-error" id="err-table">Please enter a valid table number.</div>
+            </div>
+
+            <button type="submit" class="btn-start-order" id="start-order-btn">
+              ⚓ Browse Menu & Order
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== STEP 2: MENU ==================== -->
+    <div class="step" id="step-menu">
+      <div class="menu-step">
+
+        <!-- Category Sidebar -->
+        <aside class="cat-sidebar" id="cat-sidebar">
+          <div class="cat-sidebar-header">Menu</div>
+          <div id="cat-buttons"></div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="menu-main" id="menu-main">
+
+          <!-- Sticky Search Bar -->
+          <div class="menu-search-bar">
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" class="menu-search" id="menu-search" placeholder="Search for shawarma, burger, momos..." oninput="handleSearch(this.value)">
+              <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+            </div>
+          </div>
+
+          <!-- Customer Banner -->
+          <div class="customer-banner" id="customer-banner">
+            <div class="customer-banner-info">
+              <div class="customer-banner-pill" id="banner-name">👤 —</div>
+              <div class="customer-banner-pill" id="banner-mobile">📱 —</div>
+              <div class="customer-banner-pill type" id="banner-type">🍽️ Dining</div>
+              <div class="customer-banner-pill type" id="banner-table" style="display:none">🔢 Table —</div>
+            </div>
+            <button class="btn-back-info" onclick="goToStep('info')">✎ Edit</button>
+          </div>
+
+          <!-- Active Offers Strip -->
+          <div class="offers-strip" id="offers-strip" style="display:none">
+            <span class="offers-strip-label">🎁 Offers:</span>
+            <div id="offer-chips"></div>
+          </div>
+
+          <!-- Menu Sections -->
+          <div id="menu-sections"></div>
+
+          <div class="no-results" id="no-results">
+            <div class="no-results-icon">🔍</div>
+            <p>No items found for your search.</p>
+            <p style="margin-top:0.3rem;font-size:0.8rem;color:var(--text-muted)">Try a different keyword.</p>
+          </div>
+        </main>
+
+        <!-- Cart Sidebar -->
+        <aside class="cart-sidebar mobile-hidden" id="cart-sidebar">
+          <div class="cart-header">
+            <div class="cart-title">
+              🛒 Your Order
+              <span class="cart-title-count" id="cart-count">0</span>
+            </div>
+            <button class="btn-close-cart" onclick="toggleMobileCart()" aria-label="Close cart">✕</button>
+          </div>
+
+          <div class="cart-empty" id="cart-empty">
+            <div class="cart-empty-icon">🛒</div>
+            <div class="cart-empty-text">Your cart is empty.<br>Add items from the menu!</div>
+          </div>
+
+          <div class="cart-items" id="cart-items-list"></div>
+
+          <div class="cart-footer" id="cart-footer">
+            <div class="offer-row">
+              <input type="text" class="offer-input" id="offer-code-input" placeholder="Offer code (e.g. PIRATE10)">
+              <button class="btn-apply-offer" onclick="applyOfferCode()">Apply</button>
+            </div>
+            <div class="offer-msg" id="offer-msg"></div>
+
+            <div class="cart-summary">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">₹0</span>
+              </div>
+              <div class="summary-row discount" id="summary-discount-row" style="display:none">
+                <span id="summary-discount-label">Discount</span>
+                <span id="summary-discount-val">-₹0</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <span class="summary-val" id="summary-total">₹0</span>
+              </div>
+            </div>
+
+            <button class="btn-place-order" id="place-order-btn" onclick="placeOrder()">
+              🏴‍☠️ Place Order
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ==================== STEP 3: CONFIRMATION ==================== -->
+    <div class="step" id="step-confirm">
+      <div class="confirm-step">
+        <div class="confirm-card">
+          <span class="confirm-animation">✅</span>
+          <h2 class="confirm-title">Order Placed!</h2>
+          <p class="confirm-subtitle">Your adventure is being prepared. 🔥</p>
+
+          <div class="order-id-display">
+            <div class="order-id-label">Your Order ID</div>
+            <div class="order-id-value" id="confirm-order-id">LP—</div>
+          </div>
+
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            Pending — Kitchen notified
+          </div>
+
+          <div class="confirm-details" id="confirm-details"></div>
+
+          <div class="confirm-items" id="confirm-items"></div>
+
+          <button class="btn-new-order" onclick="startNewOrder()">⚓ Place Another Order</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .order-page -->
+
+  <script src="db.js"></script>
+  <script src="order.js"></script>
+</body>
+</html>

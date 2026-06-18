@@ -1,2 +1,2 @@
-# LittlePirate
-landing page for Little pirate
+# little-pirate
+a landing page for little pirates

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Pirate — Defy Hunger | Premium Shawarma & BBQ in Vellore</title>
+  <meta name="description" content="Little Pirate Shawarma & BBQ — Vellore's premium street food experience. Flame-grilled shawarma, crispy BBQ chicken, and bold flavors. Order on Swiggy, Zomato, or WhatsApp.">
+  <meta name="keywords" content="Little Pirate, Shawarma, BBQ, Vellore, Sathuvachari, food delivery, Swiggy, Zomato">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏴‍☠️</text></svg>">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- ==================== LOADER ==================== -->
+  <div class="loader" id="loader">
+    <div class="loader-skull">🏴‍☠️</div>
+    <div class="loader-text">Little Pirate</div>
+    <div class="loader-bar">
+      <div class="loader-bar-fill" id="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ==================== AMBIENT EMBERS ==================== -->
+  <canvas class="ambient-embers" id="ambient-embers"></canvas>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="nav" id="main-nav">
+    <a href="#hero" class="nav-logo">
+      <span class="skull">☠️</span>
+      Little Pirate
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#legend">Legend</a></li>
+      <li><a href="#signature">Menu</a></li>
+      <li><a href="#ingredients">Ingredients</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="order.html" class="nav-order-now">⚓ Order Now</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ==================== SECTION 1: HERO ==================== -->
+  <section id="hero">
+    <div class="hero-canvas-wrapper">
+      <canvas id="hero-canvas"></canvas>
+      <canvas id="fire-particles-canvas"></canvas>
+      <div class="hero-overlay">
+        <div class="hero-badge" id="hero-badge">Shawarma & BBQ</div>
+        <h1 class="hero-title" id="hero-title">Defy Hunger</h1>
+        <p class="hero-subtitle" id="hero-subtitle">Welcome To Little Pirate</p>
+        <a href="order.html" class="hero-cta" id="hero-cta">
+          <span>⚓</span> Order Your Adventure
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: LEGEND ==================== -->
+  <section id="legend">
+    <div class="legend-bg">
+      <img src="images/pirate_ship_legend.png" alt="Little Pirate ship floating above clouds" loading="lazy">
+    </div>
+    <div class="legend-clouds"></div>
+
+    <!-- Floating lanterns -->
+    <div class="lantern" style="top:15%;left:10%"></div>
+    <div class="lantern" style="top:25%;right:15%"></div>
+    <div class="lantern" style="bottom:30%;left:20%"></div>
+    <div class="lantern" style="bottom:20%;right:10%"></div>
+
+    <div class="legend-content">
+      <div class="legend-icon reveal">🔥</div>
+      <p class="legend-label reveal reveal-delay-1">The Legend of Little Pirate</p>
+      <h2 class="legend-title reveal reveal-delay-2">Every Roll Is<br>An Adventure</h2>
+      <p class="legend-text reveal reveal-delay-3">
+        Born from the fires of passion and a love for bold flavors, Little Pirate set sail from the streets of Vellore to conquer taste buds across the land. Our crew crafts every shawarma, every BBQ, every crispy bite with the precision of a captain charting unknown waters.
+      </p>
+      <div class="legend-features reveal reveal-delay-4">
+        <div class="legend-feature">
+          <div class="legend-feature-icon">🔥</div>
+          <span class="legend-feature-text">Flame Grilled</span>
+        </div>
+        <div class="legend-feature">
+          <div class="legend-feature-icon">🌶️</div>
+          <span class="legend-feature-text">Bold Flavors</span>
+        </div>
+        <div class="legend-feature">
+          <div class="legend-feature-icon">🥩</div>
+          <span class="legend-feature-text">Fresh Daily</span>
+        </div>
+        <div class="legend-feature">
+          <div class="legend-feature-icon">⚔️</div>
+          <span class="legend-feature-text">Since Day One</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: SIGNATURE ITEMS ==================== -->
+  <section id="signature">
+    <div class="section-container">
+      <div class="signature-header">
+        <p class="signature-label reveal">Treasure From The Galley</p>
+        <h2 class="signature-title reveal reveal-delay-1">Signature Items</h2>
+      </div>
+      <div class="signature-grid">
+
+        <!-- Card 1: Cheese Fire Mug Shawarma -->
+        <div class="signature-card reveal" data-tilt>
+          <div class="signature-card-glow"></div>
+          <div class="signature-card-img">
+            <img src="images/cheese_fire_shawarma.png" alt="Cheese Fire Mug Shawarma — molten cheese overflowing from a pirate mug" loading="lazy">
+            <div class="signature-card-sparks" id="sparks-1"></div>
+          </div>
+          <div class="signature-card-body">
+            <h3 class="signature-card-name">Cheese Fire Mug Shawarma</h3>
+            <p class="signature-card-desc">Molten cheese erupting from a pirate mug, loaded with flame-grilled chicken, fresh veggies, and our secret sauce.</p>
+            <div class="signature-card-footer">
+              <span class="signature-card-price">₹175</span>
+              <a href="order.html" class="signature-card-btn">Order Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Pepper Barbeque Shawarma -->
+        <div class="signature-card reveal reveal-delay-1" data-tilt>
+          <div class="signature-card-glow"></div>
+          <div class="signature-card-img">
+            <img src="images/pepper_bbq_shawarma.png" alt="Pepper Barbeque Shawarma — smoky BBQ chicken in charred flatbread" loading="lazy">
+            <div class="signature-card-sparks" id="sparks-2"></div>
+          </div>
+          <div class="signature-card-body">
+            <h3 class="signature-card-name">Pepper Barbeque</h3>
+            <p class="signature-card-desc">Smoky, peppery BBQ chicken wrapped in perfection. Available in quarter, half, and full servings.</p>
+            <div class="signature-card-footer">
+              <span class="signature-card-price">₹140+</span>
+              <a href="order.html" class="signature-card-btn">Order Now</a>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Card 4: Pirate Combo -->
+        <div class="signature-card reveal reveal-delay-3" data-tilt>
+          <div class="signature-card-glow"></div>
+          <div class="signature-card-img">
+            <img src="images/pirate_combo.png" alt="Pirate Combo — treasure chest of shawarma, fries, and drinks" loading="lazy">
+            <div class="signature-card-sparks" id="sparks-4"></div>
+          </div>
+          <div class="signature-card-body">
+            <h3 class="signature-card-name">Pirate Combo</h3>
+            <p class="signature-card-desc">The ultimate treasure — shawarma rolls, crispy fries, a pirate brew, and all the booty you can eat!</p>
+            <div class="signature-card-footer">
+              <span class="signature-card-price">₹250+</span>
+              <a href="order.html" class="signature-card-btn">Order Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: INGREDIENTS ==================== -->
+  <section id="ingredients">
+    <div class="ingredients-bg">
+      <img src="images/floating_ingredients.png" alt="Floating shawarma ingredients — lettuce, cheese, chicken, tortilla, sauce" loading="lazy">
+      <img src="images/antigravity_ingredients.png" alt="Anti-gravity ingredient explosion — pita bread, chicken cubes, tomatoes" loading="lazy">
+    </div>
+    <div class="ingredients-overlay"></div>
+    <div class="ingredients-content">
+      <div class="ingredients-header">
+        <p class="ingredients-label reveal">Zero Gravity Kitchen</p>
+        <h2 class="ingredients-title reveal reveal-delay-1">Anti-Gravity Ingredients</h2>
+        <p class="ingredients-subtitle reveal reveal-delay-2">Every element, handpicked and flame-kissed, suspended in culinary perfection</p>
+      </div>
+      <div class="ingredients-grid">
+        <div class="ingredient-tag reveal">
+          <div class="ingredient-icon">🍗</div>
+          <span class="ingredient-name">Chicken Cubes</span>
+          <span class="ingredient-detail">Flame-grilled, marinated 24h</span>
+        </div>
+        <div class="ingredient-tag reveal reveal-delay-1">
+          <div class="ingredient-icon">🧀</div>
+          <span class="ingredient-name">Cheese</span>
+          <span class="ingredient-detail">Molten, stretchy, premium</span>
+        </div>
+        <div class="ingredient-tag reveal reveal-delay-2">
+          <div class="ingredient-icon">🥬</div>
+          <span class="ingredient-name">Lettuce</span>
+          <span class="ingredient-detail">Fresh, crisp, garden-picked</span>
+        </div>
+        <div class="ingredient-tag reveal reveal-delay-3">
+          <div class="ingredient-icon">🍅</div>
+          <span class="ingredient-name">Tomatoes</span>
+          <span class="ingredient-detail">Vine-ripened, juicy slices</span>
+        </div>
+        <div class="ingredient-tag reveal reveal-delay-4">
+          <div class="ingredient-icon">🧄</div>
+          <span class="ingredient-name">Garlic Sauce</span>
+          <span class="ingredient-detail">Our legendary secret mayo</span>
+        </div>
+        <div class="ingredient-tag reveal">
+          <div class="ingredient-icon">🫓</div>
+          <span class="ingredient-name">Tortilla Wraps</span>
+          <span class="ingredient-detail">Charred, soft, hand-pressed</span>
+        </div>
+        <div class="ingredient-tag reveal reveal-delay-1">
+          <div class="ingredient-icon">🌶️</div>
+          <span class="ingredient-name">Spices</span>
+          <span class="ingredient-detail">Arabian blend, house special</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: REVIEWS ==================== -->
+  <section id="reviews">
+    <div class="reviews-bg">
+      <img src="images/floating_review_island.png" alt="Floating review cards in pirate-themed space" loading="lazy">
+    </div>
+    <div class="reviews-content">
+      <div class="reviews-header">
+        <p class="reviews-label reveal">Customer Love</p>
+        <h2 class="reviews-title reveal reveal-delay-1">Happy Adventurers</h2>
+        <div class="reviews-stats reveal reveal-delay-2">
+          <div class="reviews-stat">
+            <span class="reviews-stat-number" id="review-counter">0</span>
+            <span class="reviews-stat-label">Happy Customers</span>
+          </div>
+          <div class="reviews-stat">
+            <div class="reviews-stars">★★★★★</div>
+            <span class="reviews-stat-label">4.7 / 5 Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-carousel-wrapper">
+        <div class="reviews-carousel" id="reviews-carousel">
+          <!-- Row 1 - will be duplicated for infinite scroll -->
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Bahubali Burger tasted amazing! Excellent service at Little Pirate. 6 people can easily share it — best price and quality!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">PT</div>
+              <div>
+                <div class="review-card-name">Pf Thousif</div>
+                <div class="review-card-badge">8 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Nice place, worth for taste and reasonable price. Must try Mexican shawarma and alfaham chicken. Great customer interaction!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">GB</div>
+              <div>
+                <div class="review-card-name">Ganessh B</div>
+                <div class="review-card-badge">Local Guide · 33 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Excellent taste with good quantity. Service is also so good! We tried the Bahubali burger first time — wow!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">NR</div>
+              <div>
+                <div class="review-card-name">Nagarjune R</div>
+                <div class="review-card-badge">Local Guide · 28 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"One of the best shawarma shops! I tried MOROCCAN SHAWARMA which I liked the most. Stuffed with fries, cucumber — amazing!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">S7</div>
+              <div>
+                <div class="review-card-name">sarath 7140</div>
+                <div class="review-card-badge">Local Guide · 29 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Best shwarma in Vellore! Chicken al fahm, BBQ chicken — mind blowing! Highly recommended."</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">AK</div>
+              <div>
+                <div class="review-card-name">Abhisek Kundu</div>
+                <div class="review-card-badge">Local Guide · 396 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Amazing food worth the wait and distance. Try the secret menu item Bahubali Burger when you have company!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">RA</div>
+              <div>
+                <div class="review-card-name">Rohit Annaamalai</div>
+                <div class="review-card-badge">5 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Taste is too good! Fresh chicken taste. Mayonnaise also yummy. Overall worth, worth, worth!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">RK</div>
+              <div>
+                <div class="review-card-name">Ranjith Kumar</div>
+                <div class="review-card-badge">Local Guide · 30 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"A love for Crispy Shawarma and BBQ chicken. Great taste and crispiness maintained every day. Must try all dishes!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">SA</div>
+              <div>
+                <div class="review-card-name">Shakthivel A</div>
+                <div class="review-card-badge">Local Guide · 33 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Perfect shawarma at low price. Cost efficient, good quality and quantity. The mayo was totally great!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">SP</div>
+              <div>
+                <div class="review-card-name">Subhash Prem</div>
+                <div class="review-card-badge">Local Guide · 16 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Great variety of shawarma — all tasty! Staff incredibly polite. Visit once and you'll want to go again."</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">SS</div>
+              <div>
+                <div class="review-card-name">sannan s</div>
+                <div class="review-card-badge">Local Guide · 14 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Love the way they treated us. Taste too yummy, fresh meat — very tasty. I strongly recommend this shop!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">VD</div>
+              <div>
+                <div class="review-card-name">Venkat Deva</div>
+                <div class="review-card-badge">Local Guide · 10 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Quality and quantity really good. Fried chicken leg, barbeque and shawarma — a must try! Great mayo too."</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">JJ</div>
+              <div>
+                <div class="review-card-name">Jawahar Jb</div>
+                <div class="review-card-badge">6 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Nice place for Shawarma lovers! Lots of varieties. Special note to Rosemilk — pleasant ambience, great value!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">GP</div>
+              <div>
+                <div class="review-card-name">j.ganesh prakash</div>
+                <div class="review-card-badge">4 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Worth of money. Excellent dining place. The food is specially most tasty — I really enjoyed it!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">JB</div>
+              <div>
+                <div class="review-card-name">Jaffer basha</div>
+                <div class="review-card-badge">6 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Mexican roll was delicious! Service was too good. The boys maintain their shop very clean."</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">SB</div>
+              <div>
+                <div class="review-card-name">Selina Blessy</div>
+                <div class="review-card-badge">1 review</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Food taste and quality is excellent. Alfam Chicken and Shawarmas are my favorites. Great team of youngsters!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">NS</div>
+              <div>
+                <div class="review-card-name">Narendren Saravanan</div>
+                <div class="review-card-badge">Local Guide · 27 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Grilled BBQ Chicken is really good. Owner speaks good English, service is excellent!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">ST</div>
+              <div>
+                <div class="review-card-name">Sonam Tashi</div>
+                <div class="review-card-badge">Local Guide · 25 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Quality and quantity really good! Crispy fried chicken, barbeque and shawarma — a must try. Keep it up!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">AV</div>
+              <div>
+                <div class="review-card-name">Angel Vishwanathan</div>
+                <div class="review-card-badge">4 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Fried leg, BBQ half, and mexicon shawarma — all were fresh and taste was so good! Worth trying."</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">DK</div>
+              <div>
+                <div class="review-card-name">DHIVAKAR Karthi</div>
+                <div class="review-card-badge">5 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Food very good and tasty! The brothers are friendly with everyone and easy to interact with. Must try!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">VE</div>
+              <div>
+                <div class="review-card-name">Vishal Ezhilarasan</div>
+                <div class="review-card-badge">Local Guide · 13 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Really amazing taste! Whenever I come to Vellore I visit this shop. Excellent taste — you must surely try!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">SD</div>
+              <div>
+                <div class="review-card-name">sudharsan dhanush</div>
+                <div class="review-card-badge">3 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Good tasty food in the shop. Worth visiting! Love the overall experience."</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">SV</div>
+              <div>
+                <div class="review-card-name">Senthil V</div>
+                <div class="review-card-badge">Local Guide · 217 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"I liked the food and service was nice. Great value for the price!"</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">BT</div>
+              <div>
+                <div class="review-card-name">Benoni Thomas</div>
+                <div class="review-card-badge">Local Guide · 8 reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-card-stars">★★★★★</div>
+            <p class="review-card-text">"Very nice persons, taste is very good! Friendly atmosphere and excellent food quality."</p>
+            <div class="review-card-author">
+              <div class="review-card-avatar">SR</div>
+              <div>
+                <div class="review-card-name">syed razzack</div>
+                <div class="review-card-badge">Local Guide · 46 reviews</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: ORDER ==================== -->
+  <section id="order">
+    <div class="order-content">
+      <div class="order-text">
+        <p class="order-label reveal">Set Sail</p>
+        <h2 class="order-title reveal reveal-delay-1">Order Your<br>Adventure</h2>
+        <p class="order-desc reveal reveal-delay-2">
+          Ready to defy hunger? Order through your favorite platform and let the pirate crew prepare your treasure. Fresh, hot, and delivered to your doorstep!
+        </p>
+        <div class="order-platforms reveal reveal-delay-3">
+          <a href="https://www.swiggy.com/city/vellore/little-pirate-phase-1st-sathuvachari-rest592972" target="_blank" rel="noopener" class="order-platform-btn" id="order-swiggy">
+            <div class="order-platform-icon swiggy">🧡</div>
+            <div>
+              <div class="order-platform-name">Swiggy</div>
+              <div class="order-platform-desc">Fast delivery • Wide menu</div>
+            </div>
+          </a>
+          <a href="https://www.zomato.com/vellore/little-pirate-sathuvachari/menu" target="_blank" rel="noopener" class="order-platform-btn" id="order-zomato">
+            <div class="order-platform-icon zomato">❤️</div>
+            <div>
+              <div class="order-platform-name">Zomato</div>
+              <div class="order-platform-desc">Reviews • Table booking</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="order-phone-wrapper reveal">
+        <div class="order-phone-glow"></div>
+        <img src="images/floating_phone_ordering.png" alt="Levitating phone showing Swiggy and Zomato ordering options" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 7: FINAL CTA ==================== -->
+  <section id="final-cta">
+    <div class="final-cta-bg">
+      <img src="images/final_cta_shawarma.png" alt="Giant glowing shawarma floating above pirate ship under night sky" loading="lazy">
+    </div>
+    <div class="final-cta-smoke"></div>
+    <div class="final-cta-bloom"></div>
+    <canvas id="cta-particles"></canvas>
+    <div class="final-cta-content">
+      <div class="final-cta-icon reveal">🏴‍☠️</div>
+      <h2 class="final-cta-title reveal reveal-delay-1">Your Next Adventure<br>Starts Here</h2>
+      <p class="final-cta-subtitle reveal reveal-delay-2">
+        From flame-grilled shawarma to crispy fried chicken — every bite is a new chapter in the Little Pirate legend.
+      </p>
+      <a href="order.html" class="final-cta-btn reveal reveal-delay-3">
+        <span>⚓</span> Order Now
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">☠️ Little Pirate</div>
+        <p class="footer-tagline">Shawarma & BBQ — Vellore's premium street food crew. Flame-grilled, rolled to perfection, delivered with pirate pride.</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>⚓ Drop Anchor</h4>
+        <p>📍 No.10/85A, Next to Sakthi Amma Hospital, TNHB Office backside, PMP Mahal backside, 2nd St, near Sneha Bhavan, Vellore, Tamil Nadu 632009</p>
+        <p style="margin-top: 0.5rem;">📞 <a href="tel:+919626466222">096264 66222</a></p>
+      </div>
+
+      <div class="footer-section">
+        <h4>🕐 Galley Hours</h4>
+        <p>Everyday</p>
+        <p>12:00 PM — 10:30 PM</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/littlepiratevellore/" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+          <a href="https://www.zomato.com/vellore/little-pirate-sathuvachari/menu" target="_blank" rel="noopener" aria-label="Zomato">🍴</a>
+          <a href="https://www.swiggy.com/city/vellore/little-pirate-phase-1st-sathuvachari-rest592972" target="_blank" rel="noopener" aria-label="Swiggy">🧡</a>
+          <a href="https://wa.me/919626466222" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Little Pirate Shawarma & BBQ. All rights reserved. Crafted with 🔥 in Vellore.</p>
+      <a href="admin.html" class="admin-footer-link" title="Staff Login">⚙ Staff</a>
+    </div>
+  </footer>
+
+  <!-- ==================== MENU MODAL ==================== -->
+  <div class="menu-modal-overlay" id="menu-modal">
+    <div class="menu-modal">
+      <div class="menu-modal-header">
+        <h3 class="menu-modal-title">☠️ The Captain's Menu</h3>
+        <button class="menu-modal-close" onclick="closeMenuModal()" aria-label="Close menu">✕</button>
+      </div>
+      <div class="menu-modal-body">
+
+        <!-- SHAWARMA -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🌯 Shawarma</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Classic Roll (Sweet)</span><span class="menu-item-price">₹110</span></div>
+            <div class="menu-item"><span class="menu-item-name">Classic Plate (Sweet)</span><span class="menu-item-price">₹150</span></div>
+            <div class="menu-item"><span class="menu-item-name">Mexican Roll (Spicy & Customize)</span><span class="menu-item-price">₹120</span></div>
+            <div class="menu-item"><span class="menu-item-name">Mexican Plate (Spicy & Customize)</span><span class="menu-item-price">₹160</span></div>
+            <div class="menu-item"><span class="menu-item-name">Moroccan Roll (Chicken + Veg Added)</span><span class="menu-item-price">₹120</span></div>
+            <div class="menu-item"><span class="menu-item-name">Moroccan Plate (Chicken + Veg Added)</span><span class="menu-item-price">₹160</span></div>
+            <div class="menu-item"><span class="menu-item-name">Peri Peri Roll (Spicy)</span><span class="menu-item-price">₹130</span></div>
+            <div class="menu-item"><span class="menu-item-name">Peri Peri Plate (Spicy)</span><span class="menu-item-price">₹160</span></div>
+            <div class="menu-item"><span class="menu-item-name">Cheese Fire Mug Shawarma</span><span class="menu-item-price">₹175</span></div>
+            <div class="menu-item"><span class="menu-item-name">Crispy Chicken Shawarma Roll</span><span class="menu-item-price">₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Crispy Chicken Shawarma Plate</span><span class="menu-item-price">₹170</span></div>
+            <div class="menu-item"><span class="menu-item-name">Jumbo Shawarma</span><span class="menu-item-price">₹200</span></div>
+            <div class="menu-item"><span class="menu-item-name">Jumbo Shawarma Plate</span><span class="menu-item-price">₹160</span></div>
+            <div class="menu-item"><span class="menu-item-name">Extra Kuboos</span><span class="menu-item-price">₹15</span></div>
+            <div class="menu-item"><span class="menu-item-name">Extra Mayonnaise</span><span class="menu-item-price">₹15</span></div>
+          </div>
+        </div>
+
+        <!-- BBQ -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🔥 BBQ</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Pepper BBQ — Quarter</span><span class="menu-item-price">₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Pepper BBQ — Half</span><span class="menu-item-price">₹260</span></div>
+            <div class="menu-item"><span class="menu-item-name">Pepper BBQ — Full</span><span class="menu-item-price">₹490</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chilli BBQ — Quarter</span><span class="menu-item-price">₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chilli BBQ — Half</span><span class="menu-item-price">₹260</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chilli BBQ — Full</span><span class="menu-item-price">₹490</span></div>
+            <div class="menu-item"><span class="menu-item-name">Al Faham BBQ — Quarter</span><span class="menu-item-price">₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Al Faham BBQ — Half</span><span class="menu-item-price">₹260</span></div>
+            <div class="menu-item"><span class="menu-item-name">Al Faham BBQ — Full</span><span class="menu-item-price">₹490</span></div>
+          </div>
+        </div>
+
+        <!-- GRILL CHICKEN -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🍗 Grill Chicken</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Quarter (2 pcs)</span><span class="menu-item-price">₹120</span></div>
+            <div class="menu-item"><span class="menu-item-name">Half (4 pcs)</span><span class="menu-item-price">₹220</span></div>
+            <div class="menu-item"><span class="menu-item-name">Full (8 pcs)</span><span class="menu-item-price">₹420</span></div>
+          </div>
+        </div>
+
+        <!-- BURGERS -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🍔 Burgers</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Veg Cheese Burger</span><span class="menu-item-price">₹110</span></div>
+            <div class="menu-item"><span class="menu-item-name">Paneer Burger</span><span class="menu-item-price">₹130</span></div>
+            <div class="menu-item"><span class="menu-item-name">Tandoori Paneer Burger</span><span class="menu-item-price">₹150</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Cheese Burger</span><span class="menu-item-price">₹130</span></div>
+            <div class="menu-item"><span class="menu-item-name">Crispy Chicken Burger</span><span class="menu-item-price">₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Mexican Grill Chicken Burger</span><span class="menu-item-price">₹170</span></div>
+            <div class="menu-item"><span class="menu-item-name">Extra Cheese</span><span class="menu-item-price">₹20</span></div>
+            <div class="menu-item"><span class="menu-item-name">Extra Spicy Mayonnaise</span><span class="menu-item-price">₹15</span></div>
+          </div>
+        </div>
+
+        <!-- MOMOS -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🥟 Momos</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Chicken Steam Momos (5 pcs)</span><span class="menu-item-price">₹120</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Fried Momos (5 pcs)</span><span class="menu-item-price">₹120</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Kothe Momos (5 pcs)</span><span class="menu-item-price">₹130</span></div>
+            <div class="menu-item"><span class="menu-item-name">Veg Fried Momos (5 pcs)</span><span class="menu-item-price">₹100</span></div>
+            <div class="menu-item"><span class="menu-item-name">Paneer Steam Momos (5 pcs)</span><span class="menu-item-price">₹120</span></div>
+            <div class="menu-item"><span class="menu-item-name">Paneer Fried Momos (5 pcs)</span><span class="menu-item-price">₹120</span></div>
+          </div>
+        </div>
+
+        <!-- CRISPY FRIED CHICKEN -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🍿 Crispy Fried Chicken</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Chicken Nuggets (5 pcs)</span><span class="menu-item-price">₹90</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Popcorn (12 pcs)</span><span class="menu-item-price">₹150</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Lollipop</span><span class="menu-item-price">₹150</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Strips (5 pcs)</span><span class="menu-item-price">₹160</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Wings (8 pcs)</span><span class="menu-item-price">₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Crispy Chicken Leg (2 pcs)</span><span class="menu-item-price">₹70</span></div>
+            <div class="menu-item"><span class="menu-item-name">Crispy Bucket Chicken (6 pcs)</span><span class="menu-item-price">₹399</span></div>
+            <div class="menu-item"><span class="menu-item-name">Peri Peri Flavoured Fries Add-on</span><span class="menu-item-price">₹10</span></div>
+            <div class="menu-item"><span class="menu-item-name">Infused Mayonnaise Add-on</span><span class="menu-item-price">₹20</span></div>
+          </div>
+        </div>
+
+        <!-- VEG BITES -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🥗 Veg Bites</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">French Fries</span><span class="menu-item-price">₹60</span></div>
+            <div class="menu-item"><span class="menu-item-name">Cheese Fries</span><span class="menu-item-price">₹80</span></div>
+            <div class="menu-item"><span class="menu-item-name">Peri Peri Fries</span><span class="menu-item-price">₹70</span></div>
+            <div class="menu-item"><span class="menu-item-name">Sweet Corn (3 pcs)</span><span class="menu-item-price">₹40</span></div>
+            <div class="menu-item"><span class="menu-item-name">Cheese Corn Bites (5 pcs)</span><span class="menu-item-price">₹80</span></div>
+            <div class="menu-item"><span class="menu-item-name">Spring Potato</span><span class="menu-item-price">₹60</span></div>
+          </div>
+        </div>
+
+        <!-- FRIED RICE -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🍚 Fried Rice</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Veg Fried Rice</span><span class="menu-item-price">₹100 / ₹120</span></div>
+            <div class="menu-item"><span class="menu-item-name">Mushroom Fried Rice</span><span class="menu-item-price">₹120 / ₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Paneer Fried Rice</span><span class="menu-item-price">₹120 / ₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Gobi Fried Rice</span><span class="menu-item-price">₹110 / ₹130</span></div>
+            <div class="menu-item"><span class="menu-item-name">Egg Fried Rice</span><span class="menu-item-price">₹120 / ₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Fried Rice</span><span class="menu-item-price">₹130 / ₹150</span></div>
+          </div>
+        </div>
+
+        <!-- NOODLES -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🍜 Noodles</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Veg Noodles</span><span class="menu-item-price">₹100 / ₹120</span></div>
+            <div class="menu-item"><span class="menu-item-name">Mushroom Noodles</span><span class="menu-item-price">₹120 / ₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Paneer Noodles</span><span class="menu-item-price">₹120 / ₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Egg Noodles</span><span class="menu-item-price">₹120 / ₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Noodles</span><span class="menu-item-price">₹130 / ₹150</span></div>
+          </div>
+        </div>
+
+        <!-- CHINESE SIDES -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🥘 Chinese Sides</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Gobi Manchurian (Dry/Gravy)</span><span class="menu-item-price">₹100 / ₹120</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chilli Paneer (Dry/Gravy)</span><span class="menu-item-price">₹110 / ₹130</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chilli Mushroom (Dry/Gravy)</span><span class="menu-item-price">₹110 / ₹130</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chilli Chicken (Dry/Gravy)</span><span class="menu-item-price">₹120 / ₹140</span></div>
+            <div class="menu-item"><span class="menu-item-name">Pepper Chicken (Dry/Gravy)</span><span class="menu-item-price">₹90 / ₹110</span></div>
+          </div>
+        </div>
+
+        <!-- MOJITO / DRINKS -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🥤 Mojito / Drinks</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Blue Mojito</span><span class="menu-item-price">₹70</span></div>
+            <div class="menu-item"><span class="menu-item-name">Green Apple Mojito</span><span class="menu-item-price">₹80</span></div>
+            <div class="menu-item"><span class="menu-item-name">Strawberry Mojito</span><span class="menu-item-price">₹80</span></div>
+            <div class="menu-item"><span class="menu-item-name">Ice Lemon Tea</span><span class="menu-item-price">₹60</span></div>
+            <div class="menu-item"><span class="menu-item-name">Cool Drinks</span><span class="menu-item-price">₹40</span></div>
+            <div class="menu-item"><span class="menu-item-name">Water Bottle</span><span class="menu-item-price">₹20</span></div>
+          </div>
+        </div>
+
+        <!-- STUDENT MENU -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🎒 Student Menu</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Lays Chicken</span><span class="menu-item-price">₹40</span></div>
+            <div class="menu-item"><span class="menu-item-name">Egg Wrap</span><span class="menu-item-price">₹50</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Wrap</span><span class="menu-item-price">₹60</span></div>
+            <div class="menu-item"><span class="menu-item-name">Ice Lemon Tea</span><span class="menu-item-price">₹50</span></div>
+            <div class="menu-item"><span class="menu-item-name">Veg Mini Sandwich</span><span class="menu-item-price">₹40</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Mini Sandwich</span><span class="menu-item-price">₹50</span></div>
+          </div>
+        </div>
+
+        <!-- NON VEG COMBOS -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">⚔️ Non Veg Combos</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Classic Roll + Mexican Roll + Crispy Chicken Lollipop (4 pcs)</span><span class="menu-item-price">₹300</span></div>
+            <div class="menu-item"><span class="menu-item-name">Classic Roll + French Fries + Crispy Chicken Lollipop (4 pcs)</span><span class="menu-item-price">₹270</span></div>
+            <div class="menu-item"><span class="menu-item-name">Mexican Roll + French Fries + Crispy Chicken Lollipop (4 pcs)</span><span class="menu-item-price">₹280</span></div>
+            <div class="menu-item"><span class="menu-item-name">Crispy Chicken Burger + French Fries + Mojito Blue</span><span class="menu-item-price">₹250</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Burger + Classic Roll + Mojito Blue</span><span class="menu-item-price">₹250</span></div>
+            <div class="menu-item"><span class="menu-item-name">Chicken Burger + Mexican Roll + Mojito Blue</span><span class="menu-item-price">₹260</span></div>
+            <div class="menu-item"><span class="menu-item-name">Crispy Chicken Leg (2) + Strips (5) + Lollipop (4)</span><span class="menu-item-price">₹340</span></div>
+            <div class="menu-item"><span class="menu-item-name">Nuggets (5) + Wings (4) + Cheese Corn Bites (5)</span><span class="menu-item-price">₹260</span></div>
+            <div class="menu-item"><span class="menu-item-name">Crispy Chicken Popcorn (12) + Strips (5) + French Fries</span><span class="menu-item-price">₹260</span></div>
+          </div>
+        </div>
+
+        <!-- VEG COMBOS -->
+        <div class="menu-category">
+          <h4 class="menu-category-title">🌿 Veg Combos</h4>
+          <div class="menu-items">
+            <div class="menu-item"><span class="menu-item-name">Veg Burger + French Fries + Lemon Juice</span><span class="menu-item-price">₹180</span></div>
+            <div class="menu-item"><span class="menu-item-name">Paneer Burger + French Fries + Lemon Juice</span><span class="menu-item-price">₹220</span></div>
+            <div class="menu-item"><span class="menu-item-name">Veg Burger + Veg Delight Sandwich + Smileys (5) + Lemon Juice</span><span class="menu-item-price">₹275</span></div>
+            <div class="menu-item"><span class="menu-item-name">Veg Burger + Paneer Supreme Sandwich + Smileys (5) + Lemon Juice</span><span class="menu-item-price">₹275</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="menu-modal-footer">
+        <a href="order.html" class="menu-order-btn" style="background:linear-gradient(135deg,#ff6b00,#e05a00);color:#fff" id="modal-order-online">⚓ Order Online</a>
+        <a href="https://www.swiggy.com/city/vellore/little-pirate-phase-1st-sathuvachari-rest592972" target="_blank" rel="noopener" class="menu-order-btn swiggy-btn" id="modal-swiggy">🧡 Swiggy</a>
+        <a href="https://www.zomato.com/vellore/little-pirate-sathuvachari/menu" target="_blank" rel="noopener" class="menu-order-btn zomato-btn" id="modal-zomato">❤️ Zomato</a>
+        <a href="https://wa.me/919626466222?text=Hi%20Little%20Pirate!%20I'd%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="menu-order-btn whatsapp-btn" id="modal-whatsapp">💚 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
